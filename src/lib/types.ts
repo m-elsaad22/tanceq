@@ -42,23 +42,91 @@ export const SITE_COLORS = [
   "#4A3728",
 ] as const;
 
-/** دول عربية شائعة لركن التطور — يمكن تعديلها أو إضافة المزيد */
+/** دول ركن التطور الفعلية على rukn-eltatawer.com */
 export const COUNTRY_PRESETS: Array<{
   country: string;
   countryCode: string;
   flag: string;
   color: string;
+  url: string;
 }> = [
-  { country: "السعودية", countryCode: "SA", flag: "🇸🇦", color: SITE_COLORS[0] },
-  { country: "الإمارات", countryCode: "AE", flag: "🇦🇪", color: SITE_COLORS[1] },
-  { country: "مصر", countryCode: "EG", flag: "🇪🇬", color: SITE_COLORS[2] },
-  { country: "الكويت", countryCode: "KW", flag: "🇰🇼", color: SITE_COLORS[3] },
-  { country: "قطر", countryCode: "QA", flag: "🇶🇦", color: SITE_COLORS[4] },
-  { country: "البحرين", countryCode: "BH", flag: "🇧🇭", color: SITE_COLORS[5] },
-  { country: "عُمان", countryCode: "OM", flag: "🇴🇲", color: SITE_COLORS[6] },
-  { country: "الأردن", countryCode: "JO", flag: "🇯🇴", color: SITE_COLORS[7] },
-  { country: "المغرب", countryCode: "MA", flag: "🇲🇦", color: SITE_COLORS[0] },
-  { country: "العراق", countryCode: "IQ", flag: "🇮🇶", color: SITE_COLORS[1] },
+  {
+    country: "الإمارات",
+    countryCode: "AE",
+    flag: "🇦🇪",
+    color: SITE_COLORS[0],
+    url: "https://www.rukn-eltatawer.com",
+  },
+  {
+    country: "قطر",
+    countryCode: "QA",
+    flag: "🇶🇦",
+    color: SITE_COLORS[1],
+    url: "https://www.rukn-eltatawer.com/qa",
+  },
+  {
+    country: "السعودية",
+    countryCode: "SA",
+    flag: "🇸🇦",
+    color: SITE_COLORS[2],
+    url: "https://www.rukn-eltatawer.com/sa",
+  },
+  {
+    country: "عُمان",
+    countryCode: "OM",
+    flag: "🇴🇲",
+    color: SITE_COLORS[3],
+    url: "https://www.rukn-eltatawer.com/om",
+  },
+  {
+    country: "البحرين",
+    countryCode: "BH",
+    flag: "🇧🇭",
+    color: SITE_COLORS[4],
+    url: "https://www.rukn-eltatawer.com/bh",
+  },
+  {
+    country: "الكويت",
+    countryCode: "KW",
+    flag: "🇰🇼",
+    color: SITE_COLORS[5],
+    url: "https://www.rukn-eltatawer.com/kw",
+  },
+  {
+    country: "مصر",
+    countryCode: "EG",
+    flag: "🇪🇬",
+    color: SITE_COLORS[6],
+    url: "https://www.rukn-eltatawer.com/eg",
+  },
+  {
+    country: "العراق",
+    countryCode: "IQ",
+    flag: "🇮🇶",
+    color: SITE_COLORS[7],
+    url: "https://www.rukn-eltatawer.com/iq",
+  },
+  {
+    country: "لبنان",
+    countryCode: "LB",
+    flag: "🇱🇧",
+    color: SITE_COLORS[0],
+    url: "https://www.rukn-eltatawer.com/lb",
+  },
+  {
+    country: "الأردن",
+    countryCode: "JO",
+    flag: "🇯🇴",
+    color: SITE_COLORS[1],
+    url: "https://www.rukn-eltatawer.com/jo",
+  },
+  {
+    country: "سوريا",
+    countryCode: "SY",
+    flag: "🇸🇾",
+    color: SITE_COLORS[2],
+    url: "https://www.rukn-eltatawer.com/sy",
+  },
 ];
 
 export const ADMIN_SHORTCUTS = [

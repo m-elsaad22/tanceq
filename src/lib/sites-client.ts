@@ -2,7 +2,11 @@ import type { CountrySite } from "./types";
 
 export function getSiteOrigin(site: Pick<CountrySite, "url">): string {
   try {
-    return new URL(site.url).hostname;
+    const parsed = new URL(site.url);
+    const path = parsed.pathname.replace(/\/+$/, "");
+    return path && path !== "/"
+      ? `${parsed.hostname}${path}`
+      : parsed.hostname;
   } catch {
     return site.url;
   }

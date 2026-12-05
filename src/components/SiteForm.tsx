@@ -32,6 +32,7 @@ export function SiteForm({
     setCountryCode(preset.countryCode);
     setFlag(preset.flag);
     setColor(preset.color);
+    setUrl(preset.url);
   }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {

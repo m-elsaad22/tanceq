@@ -12,16 +12,16 @@ const DATA_FILE = path.join(DATA_DIR, "sites.json");
 
 function seedSites(): CountrySite[] {
   const now = new Date().toISOString();
-  return COUNTRY_PRESETS.slice(0, 4).map((preset, index) => ({
-    id: `demo-${preset.countryCode.toLowerCase()}`,
+  return COUNTRY_PRESETS.map((preset) => ({
+    id: preset.countryCode.toLowerCase(),
     country: preset.country,
     countryCode: preset.countryCode,
     flag: preset.flag,
-    url: `https://${preset.countryCode.toLowerCase()}.roknaltatawur.example`,
+    url: preset.url,
     adminPath: "/wp-admin",
     notes:
-      index === 0
-        ? "مثال تجريبي — استبدل الرابط برابط تثبيت ووردبريس الفعلي لركن التطور في هذه الدولة"
+      preset.countryCode === "SY"
+        ? "الموقع يعمل، لكن مسار wp-admin أعاد 404 وقت الإعداد — راجع مسار لوحة التحكم إن لزم"
         : "",
     color: preset.color,
     createdAt: now,
@@ -52,6 +52,15 @@ function findPreset(countryCode: string, country: string) {
   );
 }
 
+function looksLikeDemoStore(sites: CountrySite[]): boolean {
+  if (sites.length === 0) return true;
+  return sites.every(
+    (site) =>
+      site.url.includes("roknaltatawur.example") ||
+      site.id.startsWith("demo-"),
+  );
+}
+
 async function ensureStore(): Promise<CountrySite[]> {
   await fs.mkdir(DATA_DIR, { recursive: true });
   try {
@@ -59,6 +68,11 @@ async function ensureStore(): Promise<CountrySite[]> {
     const parsed = JSON.parse(raw) as CountrySite[];
     if (!Array.isArray(parsed)) {
       throw new Error("Invalid sites store");
+    }
+    if (looksLikeDemoStore(parsed)) {
+      const seed = seedSites();
+      await fs.writeFile(DATA_FILE, JSON.stringify(seed, null, 2), "utf8");
+      return structuredClone(seed);
     }
     return parsed;
   } catch {
@@ -71,6 +85,13 @@ async function ensureStore(): Promise<CountrySite[]> {
 async function writeStore(sites: CountrySite[]): Promise<void> {
   await fs.mkdir(DATA_DIR, { recursive: true });
   await fs.writeFile(DATA_FILE, JSON.stringify(sites, null, 2), "utf8");
+}
+
+/** يعيد كتابة قائمة الدول بروابط ركن التطور الرسمية */
+export async function resetToOfficialSites(): Promise<CountrySite[]> {
+  const sites = seedSites();
+  await writeStore(sites);
+  return sites;
 }
 
 export async function listSites(): Promise<CountrySite[]> {
@@ -96,7 +117,7 @@ export async function createSite(
       .trim()
       .toUpperCase(),
     flag: (input.flag || preset?.flag || "🌍").trim(),
-    url: normalizeUrl(input.url),
+    url: normalizeUrl(input.url || preset?.url || ""),
     adminPath: normalizeAdminPath(input.adminPath),
     notes: (input.notes || "").trim(),
     color:
@@ -126,10 +147,7 @@ export async function updateSite(
 
   const current = sites[index];
   const country = input.country?.trim() || current.country;
-  const countryCode = (
-    input.countryCode ||
-    current.countryCode
-  )
+  const countryCode = (input.countryCode || current.countryCode)
     .trim()
     .toUpperCase();
   const preset = findPreset(countryCode, country);
@@ -172,7 +190,11 @@ export function getAdminUrl(site: CountrySite, subPath = ""): string {
 
 export function getSiteOrigin(site: CountrySite): string {
   try {
-    return new URL(site.url).hostname;
+    const parsed = new URL(site.url);
+    const path = parsed.pathname.replace(/\/+$/, "");
+    return path && path !== "/"
+      ? `${parsed.hostname}${path}`
+      : parsed.hostname;
   } catch {
     return site.url;
   }
